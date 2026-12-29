@@ -54,7 +54,7 @@ function apply(){
 form.addEventListener("input",sync);
 form.addEventListener("change",sync);
 form.addEventListener("submit",e=>{e.preventDefault();apply()});
-form.addEventListener("reset",()=>queueMicrotask(sync));
+form.addEventListener("reset",()=>setTimeout(sync,0));
 $("apply").addEventListener("click",apply);
 $("restore").addEventListener("click",()=>set(applied));
 const chosen=new URL(location.href).searchParams.get("study");
