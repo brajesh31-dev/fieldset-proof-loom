@@ -93,7 +93,9 @@ async function journey(browser,url,width,motion) {
   await receipt("draft",[["lock","yes"]]);await receipt("applied",held);
   await l("restore").click();await receipt("draft",held);
   assert.equal(await l("code").inputValue(),"a");
-  await l("reset").click();await native(false,true);
+  await l("reset").click();
+  await page.waitForFunction(()=>document.getElementById("native-state").textContent==="Fieldset enabled"&&document.getElementById("group").disabled===false);
+  await native(false,true);
   await receipt("draft",initial);await receipt("applied",held);
   assert.equal(await l("code").inputValue(),"A");
   await l("oxide").check();await l("stock").selectOption("linen");
@@ -101,7 +103,9 @@ async function journey(browser,url,width,motion) {
   const updated=[["stamp","yes"],["ink","oxide"],["stock","linen"],
     ["code","TEST"],["foil","yes"]];
   await receipt("draft",updated);await l("apply").click();await receipt("applied",updated);
-  await l("reset").click();await receipt("draft",initial);await receipt("applied",updated);
+  await l("reset").click();
+  await page.waitForFunction(()=>document.getElementById("code").value==="A"&&document.getElementById("draft-count").textContent==="4"&&document.getElementById("draft-entries").textContent.includes("ink = ink"));
+  await receipt("draft",initial);await receipt("applied",updated);
   await fit(page,width,motion);
   assert.equal((await page.goto(url+"work.html")).status(),200);
   await page.locator('a[href="bench.html?study=held"]').click();
