@@ -1,0 +1,3 @@
+# Verification
+
+Run npm test: 360 combinations against independent inclusion table, default and locked state, valid/invalid text. Pinned test-only Playwright with existing Chrome verifies actual new FormData entries, fieldset disabled, descendant :disabled versus disabled property, willValidate, first legend native enabled state, required/pattern validity, native keyboard and touch Apply, Reset defaults and independent applied receipt, Restore, archive, all canonical pages/artwork, local GET only, strict viewport overflow and 404/no page errors. Eight journeys at 320/390/768/1280 widths with reduced and normal motion. Actual hosted results only after workflows pass.
