@@ -1,0 +1,3 @@
+# Native fieldset model
+
+State consists of lock, stamp, selected ink, stock, bounded code, foil. If lock checked include lock=yes. Stamp belongs to first legend and is successful when checked irrespective of lock. When locked omit all grouped controls; otherwise include ink, stock, code and checked foil in form order. Invalid enabled code is still in a constructed draft FormData; independent validity is lock OR known ink/stock and uppercase ASCII code length1–4. Actual Apply requires browser and model validity. An independent literal row inclusion table verifies every combination of lock/stamp/foil, three inks, three stocks, five code samples (360), with explicit validity cases. Reset restores native defaults without overwriting local applied state.
